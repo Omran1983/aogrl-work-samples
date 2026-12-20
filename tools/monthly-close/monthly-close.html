@@ -1,0 +1,166 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 A-One Global Resourcing Ltd
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Monthly Close Worksheet | AOGRL</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fc;color:#202137;font:1rem/1.55 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:clamp(16px,4vw,36px)}header,form,section{background:white;padding:clamp(16px,4vw,30px);border:1px solid #d9deee;border-radius:16px;margin:0 0 16px}header{border-top:5px solid #413091}h1,h2{line-height:1.15;margin:0 0 12px}h1{font-size:clamp(1.8rem,4vw,2.6rem)}p{margin:0 0 14px}.eyebrow{color:#413091;font-weight:750;letter-spacing:.09em;font-size:.8rem}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0;border:0;padding:0}.fields legend{font-size:1.15rem;font-weight:700;margin-bottom:8px}label{display:flex;flex-direction:column;gap:4px;font-weight:650}small{font-weight:400;color:#444861}input:not([type=checkbox]),select{width:100%;min-height:42px;border:1px solid #747995;border-radius:7px;background:white;color:inherit;font:inherit;padding:6px 10px}select{max-width:220px}.currency,.switch{margin:14px 0}.switch{display:block}button{cursor:pointer;padding:9px 15px;border-radius:8px;border:1px solid #413091;background:#413091;color:white;font:inherit;font-weight:650}button.secondary{background:white;color:#413091}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,h2:focus{outline:3px solid #826ce9;outline-offset:3px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.error,[aria-invalid=true]{color:#852018}[aria-invalid=true]{border:2px solid #852018!important}.error{font-size:.82rem;font-weight:500}#status{margin:12px 0 0}dl{display:grid;grid-template-columns:1fr minmax(8ch,max-content);gap:8px 12px}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}hr{border:0;border-top:1px solid #d9deee;margin:20px 0}[hidden]{display:none!important}@media(max-width:540px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">AOGRL • FREE OFFLINE WORKSHEET</p><h1>E-commerce monthly close</h1><p>Turn one store’s monthly totals into a plain-English profit summary. Optionally compare one payment processor’s implied payouts with deposits in your bank.</p><p>Open this file in your browser. The worksheet does not send or save your figures. Download the summary before leaving; the CSV contains the amounts you entered.</p><button class="secondary" id="load" type="button">Load fictional example</button></header>
+<noscript><p>This worksheet needs JavaScript enabled in your browser. It does not need internet access.</p></noscript>
+<form id="close-form" novalidate autocomplete="off">
+<h2>1. Enter your monthly totals</h2>
+<p>Use the same store, month and currency across all inputs. Type <strong>0</strong> only where the amount is known to be zero. Use a dot for cents, for example 1200.50.</p>
+<label class="currency" for="currency">Currency<select id="currency"><option>USD</option><option>MUR</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option><option>ZAR</option><option>INR</option><option>AED</option></select></label>
+<fieldset class="fields"><legend>Profit inputs</legend><label for="gross">Gross product sales<small id="gross-hint">Before discounts and refunds; exclude taxes collected for authorities.</small><input id="gross" type="text" inputmode="decimal" autocomplete="off" aria-describedby="gross-hint gross-error"><span class="error" id="gross-error"></span></label>
+<label for="discounts">Discounts<input id="discounts" type="text" inputmode="decimal" autocomplete="off" aria-describedby="discounts-error"><span class="error" id="discounts-error"></span></label>
+<label for="refunds">Refunds<input id="refunds" type="text" inputmode="decimal" autocomplete="off" aria-describedby="refunds-error"><span class="error" id="refunds-error"></span></label>
+<label for="cogs">Cost of goods sold<small id="cogs-hint">Cost of the items sold, not everything purchased this month.</small><input id="cogs" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cogs-hint cogs-error"><span class="error" id="cogs-error"></span></label>
+<label for="ads">Advertising<input id="ads" type="text" inputmode="decimal" autocomplete="off" aria-describedby="ads-error"><span class="error" id="ads-error"></span></label>
+<label for="fulfilment">Fulfilment<input id="fulfilment" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fulfilment-error"><span class="error" id="fulfilment-error"></span></label>
+<label for="fees">Payment fees<input id="fees" type="text" inputmode="decimal" autocomplete="off" aria-describedby="fees-error"><span class="error" id="fees-error"></span></label>
+<label for="overhead">Other operating costs<small id="overhead-hint">Exclude costs already entered above.</small><input id="overhead" type="text" inputmode="decimal" autocomplete="off" aria-describedby="overhead-hint overhead-error"><span class="error" id="overhead-error"></span></label></fieldset>
+<hr>
+<label class="switch"><input id="enable-payout" type="checkbox"> Add an optional payout check</label>
+<fieldset class="fields" id="cash-fields" disabled hidden><legend>One processor, same dates and currency</legend><label for="opening">Opening processor balance<input id="opening" type="text" inputmode="text" autocomplete="off" aria-describedby="opening-error"><span class="error" id="opening-error"></span></label>
+<label for="activity">Net processor activity<small id="activity-hint">Sales, refunds, fees and adjustments affecting this balance, excluding payout transfers. Use the signed net from the processor statement.</small><input id="activity" type="text" inputmode="text" autocomplete="off" aria-describedby="activity-hint activity-error"><span class="error" id="activity-error"></span></label>
+<label for="closing">Closing processor balance<input id="closing" type="text" inputmode="text" autocomplete="off" aria-describedby="closing-error"><span class="error" id="closing-error"></span></label>
+<label for="bank">Payouts received in bank<small id="bank-hint">Net deposits from this processor only for the same bank date range, subtracting reversals.</small><input id="bank" type="text" inputmode="text" autocomplete="off" aria-describedby="bank-hint bank-error"><span class="error" id="bank-error"></span></label></fieldset>
+<div class="buttons"><button type="submit">Calculate summary</button><button class="secondary" id="export" type="button" disabled>Download CSV</button></div>
+<p id="status" role="status"></p>
+</form>
+<section id="result" hidden aria-labelledby="result-title"><h2 id="result-title" tabindex="-1">2. Review the summary</h2>
+<dl><dt>Net sales</dt><dd id="out-net"></dd><dt>Gross profit</dt><dd id="out-grossProfit"></dd><dt>Contribution after ads, fulfilment and fees</dt><dd id="out-contribution"></dd><dt>Operating profit before tax</dt><dd id="out-profit"></dd></dl>
+<p id="loss-note" hidden>These totals show an operating loss. Check the costs and dates before drawing conclusions.</p><p id="net-note" hidden>Discounts and refunds exceeded current gross sales. Check dates and whether the refunds relate to earlier sales.</p>
+<div id="payout-result" hidden><hr><h3>Separate payout check</h3><dl><dt>Implied payouts (opening + activity − closing)</dt><dd id="out-expected"></dd><dt>Difference (bank receipts − implied payouts)</dt><dd id="out-variance"></dd></dl><p id="cash-note"></p></div>
+<p>This is a management worksheet, not accounting or tax advice. Bank deposits do not measure profit. It does not verify source records, currency conversions or individual transactions.</p></section>
+</main><script>
+'use strict';
+const names = {gross:'Gross product sales',discounts:'Discounts',refunds:'Refunds',cogs:'Cost of goods sold',ads:'Advertising',fulfilment:'Fulfilment',fees:'Payment fees',overhead:'Other operating costs',opening:'Opening processor balance',activity:'Net processor activity',closing:'Closing processor balance',bank:'Payouts received in bank'};
+const pnlIds = Object.keys(names).slice(0,8);
+const cashIds = Object.keys(names).slice(8);
+const labels = {net:'Net sales',grossProfit:'Gross profit',contribution:'Contribution',profit:'Operating profit before tax',expected:'Implied payouts',variance:'Bank less implied payouts'};
+function parseAmount(raw, allowNegative=false) {
+  const value=raw.trim();
+  if (!value) return {amount:null,error:'Enter an amount or 0.'};
+  const parts=/^(-?)(\d{1,9})(?:\.(\d{1,2}))?$/.exec(value);
+  if (!parts || (parts[1] && !allowNegative)) return {amount:null,error:'Use '+(allowNegative?'a whole number or decimal':'a non-negative number')+' with up to 9 whole digits and 2 decimal places. No commas or currency symbols.'};
+  return {amount:(parts[1]?-1:1)*(Number(parts[2])*100+Number((parts[3]||'').padEnd(2,'0'))),error:''};
+}
+function calculate(data, bankEnabled) {
+  const net=data.gross-data.discounts-data.refunds;
+  const grossProfit=net-data.cogs;
+  const contribution=grossProfit-data.ads-data.fulfilment-data.fees;
+  const profit=contribution-data.overhead;
+  const result={net,grossProfit,contribution,profit};
+  if (bankEnabled) {
+    result.expected=data.opening+data.activity-data.closing;
+    result.variance=data.bank-result.expected;
+  }
+  return result;
+}
+function buildCsv(data, out, currency) {
+  const rows=[['Section','Item','Currency','Amount']];
+  for (const [key, val] of Object.entries(data)) rows.push([pnlIds.includes(key)?'Profit inputs':'Payout inputs',names[key],currency,(val/100).toFixed(2)]);
+  for (const [key,val] of Object.entries(out)) rows.push([Object.keys(labels).slice(0,4).includes(key)?'Profit results':'Payout results',labels[key],currency,(val/100).toFixed(2)]);
+  return rows.map(row=>row.join(',')).join('\r\n')+'\r\n';
+}
+const byId = id=>document.getElementById(id);
+const form = byId('close-form');
+const cashOn = byId('enable-payout');
+const cashFields = byId('cash-fields');
+let report = null;
+function clearReport() {
+  report=null; byId('result').hidden=true; byId('export').disabled=true; byId('status').textContent='';
+}
+function refreshCash() {
+  cashFields.hidden=!cashOn.checked;
+  cashFields.disabled=!cashOn.checked;
+  if (!cashOn.checked) for (const id of cashIds) {
+    byId(id).removeAttribute('aria-invalid'); byId(id+'-error').textContent='';
+  }
+}
+function render(event) {
+  event.preventDefault();
+  clearReport();
+  const data={}; let firstInvalid=null;
+  for (const id of [...pnlIds,...(cashOn.checked?cashIds:[])]) {
+    const input=byId(id);
+    const item=parseAmount(input.value, id==='activity'||id==='opening'||id==='closing'||id==='bank');
+    byId(id+'-error').textContent=item.error;
+    if (item.error) {
+      input.setAttribute('aria-invalid','true');
+      firstInvalid ||= input;
+    } else {
+      input.removeAttribute('aria-invalid');
+      data[id]=item.amount;
+    }
+  }
+  if (firstInvalid) { byId('status').textContent='Check the highlighted amounts. An empty field is not zero.'; firstInvalid.focus(); return; }
+  const out=calculate(data,cashOn.checked);
+  const currency=byId('currency').value;
+  const fmt = val=>new Intl.NumberFormat(undefined,{style:'currency',currency,currencyDisplay:'code',minimumFractionDigits:2,maximumFractionDigits:2}).format(val/100);
+  for (const [k,value] of Object.entries(out)) byId('out-'+k).textContent=fmt(value);
+  byId('payout-result').hidden=!cashOn.checked;
+  if (cashOn.checked) byId('cash-note').textContent=out.variance===0?'These aggregate figures match. That does not verify individual deposits.':'Difference to investigate: check cutoff dates, missing transfers and statement adjustments.';
+  byId('loss-note').hidden=out.profit>=0;
+  byId('net-note').hidden=out.net>=0;
+  byId('result').hidden=false;
+  byId('export').disabled=false;
+  byId('status').textContent='Summary calculated.';
+  report={data,out,currency};
+  byId('result-title').focus();
+}
+form.addEventListener('submit',render);
+form.addEventListener('input',event=>{
+  clearReport();
+  if (event.target===cashOn) refreshCash();
+  if (event.target.hasAttribute('aria-invalid')) {
+    event.target.removeAttribute('aria-invalid'); byId(event.target.id+'-error').textContent='';
+  }
+});
+byId('load').addEventListener('click',()=>{
+  const replace=[...pnlIds,...cashIds].some(id=>byId(id).value.trim()!=='');
+  if (replace && !window.confirm('Replace the current entries with fictional figures? Export or save any results you want to keep first.')) return;
+  const sample=[20000,1200,300,7200,3100,1250,550,2300,650,16650,900,16400];
+  [...pnlIds,...cashIds].forEach((id,i)=>{byId(id).value=sample[i];});
+  byId('currency').value='USD';
+  cashOn.checked=true; refreshCash(); form.requestSubmit();
+});
+byId('export').addEventListener('click',()=>{
+  if (!report) return;
+  const blob=new Blob([buildCsv(report.data,report.out,report.currency)],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='monthly-close-'+report.currency+'.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+refreshCash();
+</script></body>
+</html>

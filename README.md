@@ -6,6 +6,10 @@ I'm Omran Ahmad, founder of [A-One Global Resourcing Ltd](https://www.aogrl.com)
 
 ## 1. E-commerce monthly close
 
+**Use it with your own numbers:** [Download the free Monthly Close Worksheet](tools/monthly-close/monthly-close.html). On GitHub, select **Download raw file**, then open the saved `.html` file in your browser. Try **Load fictional example**, or enter your totals and **Download CSV**. No account, install, or upload required; your figures stay in the browser until you export them. Enter zero only for costs you know are zero. There’s also an optional, separate payout check for one processor.
+
+Built for one store, one month, and one currency. This is a management worksheet, not a tax return, live integration, or bank reconciliation. [MIT licence for the worksheet](tools/monthly-close/LICENSE).
+
 **Brief:** Turn one consolidated export for one brand and one month into a summary the owner can reconcile.
 
 | Metric | Calculation | Fictional result |
